@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kfz Fontaine Saarlouis</title>
+<meta name="claude:search" content="Single-Page-Website für eine freie Kfz-Meisterwerkstatt mit Service für Wohnmobile und Transporter. Besucher sehen Leistungen, Beispielpreise als Serviceheft-Seite, Öffnungszeiten mit heutigem Tag, eine Terminanfrage, Foto-Platzhalter und Anfahrt. Helles, offenes Design mit viel Weißraum und einer gezeichneten Werkstatt mit offenem Rolltor in Weiß, Arbeitsblau und Signalorange. Auch: Autowerkstatt-Homepage, Kfz-Betrieb-Landingpage, Demo-Website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: bodenständig, ehrlich, kompetent – die Werkstatt um die Ecke, der man vertraut
+   IDEA das Serviceheft: Stempel des Meisterbetriebs, abgehakte Positionen, Öffnungszeiten wie am Tor
+   PICTURE gezeichnete Werkstatt mit offenem Rolltor unter hellem Himmel, Auto auf der Bühne und Transporter davor
+   COLOUR hell und offen: Weiß und heller Beton als Grund, Arbeitsblau für Schrift und Details, Signalorange als Akzent
+   TYPE Saira Condensed für Titel (Torbeschriftung) + Archivo für Text
+   LAYOUT Laptop: Name und Kontaktkarte über der breiten Werkstattszene; Phone: Name, Szene, Buttons, Karte */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#0f141c);--ink:light-dark(#141a22,#edf0f4);--soft:light-dark(#56606c,#a7b0bc);--line:light-dark(#e6e3dd,#263040);--panel:light-dark(#ffffff,#161d28);--tint:light-dark(#eef3fa,#131b27);--bl:light-dark(#1c4fa3,#8fb3f0);--blue:#1c4fa3;--blue2:#163f84;--deep:#0f2a57;--or:#ff6b1a;--or2:light-dark(#fff0e6,#3a2416)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,50px);margin-bottom:14px}
+h3{font-size:24px}
+p{margin:0 0 12px;max-width:64ch}
+.band{padding-block:clamp(48px,6.5vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);color:var(--ink);padding:0 max(5vw,16px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;min-height:60px}
+.logo{font-family:"Saira Condensed",sans-serif;font-weight:800;font-size:26px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.logo{color:var(--bl)}.logo i{display:inline-grid;place-items:center;width:36px;height:36px;border:3px solid var(--or);color:var(--ink);border-radius:50%;font-style:normal;font-size:19px}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 2px;color:var(--soft)}
+.links a:hover{color:var(--bl)}
+.hero{background:linear-gradient(var(--bg),var(--tint));color:var(--ink);padding-bottom:0}
+.htop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px 48px;align-items:end;margin-bottom:28px}
+.tag{display:inline-block;background:var(--or);color:#1b0f06;font-weight:700;font-size:14px;padding:4px 12px;border-radius:4px;margin-bottom:14px}
+.hero h1{font-size:clamp(52px,8vw,104px);font-weight:800}
+.hero h1{color:var(--bl)}.hero h1 span{display:block;font-size:.42em;font-weight:600;color:var(--ink);margin-top:6px}
+.hero .sub{font-size:clamp(17px,1.6vw,20px);color:var(--soft);margin:16px 0 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:0 14px 40px #1c4fa314}
+.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0 0 14px;font-size:15px}
+.card dt{color:var(--soft)}
+.card dd{margin:0;font-weight:600}
+.open{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-bottom:14px}
+.open i{width:10px;height:10px;border-radius:50%;background:#9aa6b6;flex:none}
+.open.on i{background:#3ddc84;box-shadow:0 0 0 4px #3ddc8433}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:700;text-decoration:none;font-size:15px;border:2px solid transparent;white-space:nowrap;cursor:pointer;font-family:inherit}
+.btn.p{background:var(--or);color:#1b0f06}
+.btn.g{border-color:var(--bl);color:var(--bl);background:none}
+.btn:hover{filter:brightness(1.07)}
+.btn:focus-visible,.links a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.scene{display:block;width:100%;height:clamp(240px,34vw,430px)}
+.strip{background:var(--panel);color:var(--ink);border-block:1px solid var(--line)}
+.strip .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:12px 28px;padding-block:18px}
+.strip b{color:var(--bl);display:block;font-family:"Saira Condensed",sans-serif;font-size:24px;line-height:1.1}
+.strip span{font-size:14px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.svc{background:var(--panel);box-shadow:0 6px 20px #0000000a;border:1px solid var(--line);border-radius:12px;padding:20px}
+.svc svg{width:40px;height:40px;color:var(--blue);margin-bottom:10px}
+:root[data-theme=dark] .svc svg{color:#7ea6ea}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .svc svg{color:#7ea6ea}}
+.svc h3{font-size:22px;margin-bottom:6px}
+.svc p{font-size:15px;color:var(--soft);margin:0}
+.camper{background:var(--tint)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:center}
+.checks{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%231b0f06' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px no-repeat}
+.vanfig{display:block;width:100%;height:auto}
+.book{position:relative;background:var(--panel);border:1px solid var(--line);border-left:10px solid var(--blue);border-radius:6px 12px 12px 6px;padding:22px 24px 18px;box-shadow:0 8px 24px #0000000f}
+.book header{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:4px}
+.book header b{font-family:"Saira Condensed",sans-serif;font-size:26px}
+.book header span{color:var(--soft);font-size:14px}
+.book table{width:100%;border-collapse:collapse}
+.book td{padding:12px 0;border-bottom:1px dashed var(--line);vertical-align:top}
+.book td:last-child{text-align:right;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums;padding-left:16px}
+.book td small{display:block;color:var(--soft);font-size:14px}
+.stamp{position:absolute;right:22px;bottom:-26px;width:118px;height:118px;transform:rotate(-12deg);color:var(--or);pointer-events:none}
+.note{font-size:14px;color:var(--soft);margin-top:12px}
+.praise{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 56px;align-items:start}
+.score{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:26px}
+.score b{color:var(--bl);font-family:"Saira Condensed",sans-serif;font-size:76px;line-height:1}
+.stars{color:var(--or);font-size:24px;letter-spacing:2px}
+.score p{color:var(--soft);font-size:15px;margin:6px 0 0}
+.pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pt{border-top:3px solid var(--or);padding-top:12px}
+.pt h3{font-size:22px;margin-bottom:6px}
+.pt p{font-size:15px;color:var(--soft);margin:0}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.ph{aspect-ratio:4/3;border:2px dashed var(--line);border-radius:12px;background:var(--panel);display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;padding:12px;color:var(--soft);font-size:14px}
+.ph.big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.ph svg{width:36px;height:36px;opacity:.6}
+.ph b{color:var(--ink);font-size:16px}
+.tbook{background:var(--or2);border-block:1px solid var(--line)}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.full{grid-column:1/-1}
+input,select,textarea{font:16px Archivo,sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);min-height:46px;width:100%}
+textarea{min-height:96px;resize:vertical}
+#ok{display:none;background:var(--panel);border:2px solid var(--or);border-radius:8px;padding:12px 14px;font-weight:600}
+.contact{background:var(--tint);color:var(--ink);border-top:1px solid var(--line)}
+.contact .two{align-items:start}
+.contact p{color:var(--soft)}
+.hours{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:15px}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hours tr.today td{color:var(--bl);font-weight:700}
+.contact dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0 0 18px}
+.contact dt{color:var(--soft)}
+.contact dd{margin:0;font-weight:600}
+.map{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.map svg{display:block;width:100%;height:auto}
+.map p{padding:12px 16px;margin:0;font-size:14px}
+.demo{font-size:13px;color:var(--soft);border-top:1px solid var(--line);margin-top:28px;padding-top:16px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.htop,.two,.praise{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.links{display:none}.grid,.pts{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.scene{height:230px}.book{padding:18px 16px 16px}.stamp{width:92px;height:92px;bottom:-30px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.door{animation:none!important}}
+.door{animation:roll 2.2s ease-out both}
+@keyframes roll{from{transform:translateY(0)}to{transform:translateY(-186px)}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#top"><i>F</i>Kfz Fontaine</a>
+  <div class="links"><a href="#leistungen">Leistungen</a><a href="#wohnmobile">Wohnmobile</a><a href="#preise">Preise</a><a href="#termin">Termin</a><a href="#kontakt">Kontakt</a></div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="htop">
+    <div>
+      <span class="tag">Freie Kfz-Meisterwerkstatt in Saarlouis-Fraulautern</span>
+      <h1>Timo Fontaine <span>Kfz-Meisterbetrieb</span></h1>
+      <p class="sub">Reparatur und Service für alle Marken, dazu Wohnmobile und Transporter. Ehrliche Arbeit zu fairen Preisen, direkt am Ostring.</p>
+    </div>
+    <div class="card">
+      <div class="open" id="open"><i></i><span>Öffnungszeiten werden geladen</span></div>
+      <dl>
+        <dt>Adresse</dt><dd>Ostring 108, 66740 Saarlouis</dd>
+        <dt>Telefon</dt><dd>06831 5080880</dd>
+        <dt>E-Mail</dt><dd>timo-fontaine@web.de</dd>
+      </dl>
+      <div class="btns"><a class="btn p" href="tel:+4968315080880">Jetzt anrufen</a><a class="btn g" href="#termin">Termin anfragen</a></div>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 430" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Gezeichnete Werkstatt mit offenem Rolltor, Auto auf der Hebebühne und Transporter davor">
+    <defs>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9e6e0"/></linearGradient>
+      <linearGradient id="in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4250"/><stop offset="1" stop-color="#232933"/></linearGradient>
+      <linearGradient id="car" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a45"/><stop offset="1" stop-color="#d9520c"/></linearGradient>
+      <linearGradient id="van" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d5d9df"/></linearGradient>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0f6"/><stop offset="1" stop-color="#f4f7fb"/></linearGradient>
+      <g id="wh"><circle r="27" fill="#111"/><circle r="15" fill="#a3aab3"/><circle r="5" fill="#444"/></g>
+      <clipPath id="gate"><rect x="300" y="150" width="440" height="236"/></clipPath>
+    </defs>
+    <rect width="1200" height="430" fill="url(#sky)"/>
+    <rect x="120" y="96" width="960" height="290" fill="url(#wall)"/>
+    <rect x="100" y="80" width="1000" height="22" rx="3" fill="#1c4fa3"/>
+    <rect x="120" y="102" width="960" height="6" fill="#000" opacity=".12"/>
+    <rect x="390" y="104" width="260" height="38" rx="5" fill="#1c4fa3"/>
+    <text x="520" y="131" text-anchor="middle" fill="#fff" font-family="Saira Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="24" letter-spacing="1">KFZ FONTAINE</text>
+    <rect x="300" y="150" width="440" height="236" fill="url(#in)"/>
+    <g clip-path="url(#gate)">
+      <g fill="#ffffff" opacity=".9"><rect x="340" y="164" width="120" height="8" rx="4"/><rect x="580" y="164" width="120" height="8" rx="4"/></g>
+      <g fill="#59616d"><rect x="330" y="200" width="16" height="186"/><rect x="694" y="200" width="16" height="186"/></g>
+      <rect x="320" y="276" width="400" height="11" rx="3" fill="#ff6b1a"/>
+      <ellipse cx="520" cy="285" rx="186" ry="6" fill="#000" opacity=".25"/>
+      <path d="M362 258 Q368 214 420 206 L476 172 Q494 162 540 162 L594 162 Q624 164 644 192 L670 214 Q686 218 690 240 L690 258 Z" fill="url(#car)"/>
+      <path d="M486 177 Q498 172 538 172 L540 206 L440 206 Z" fill="#cfe2f3"/>
+      <path d="M552 172 L592 172 Q612 174 628 202 L632 206 L552 206 Z" fill="#cfe2f3"/>
+      <rect x="544" y="172" width="6" height="36" fill="#c4480a"/>
+      <path d="M372 230 L686 230" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+      <use href="#wh" x="424" y="260"/><use href="#wh" x="634" y="260"/>
+      <rect x="300" y="372" width="440" height="14" fill="#1b2029"/>
+      <g class="door"><rect x="300" y="150" width="440" height="200" fill="#c9ced6"/>
+        <g stroke="#aeb4be" stroke-width="3"><line x1="300" y1="175" x2="740" y2="175"/><line x1="300" y1="200" x2="740" y2="200"/><line x1="300" y1="225" x2="740" y2="225"/><line x1="300" y1="250" x2="740" y2="250"/><line x1="300" y1="275" x2="740" y2="275"/><line x1="300" y1="300" x2="740" y2="300"/><line x1="300" y1="325" x2="740" y2="325"/></g></g>
+    </g>
+    <rect x="290" y="146" width="460" height="8" fill="#1c4fa3"/>
+    <g fill="#cfe0f6" stroke="#1c4fa3" stroke-width="6"><rect x="170" y="180" width="90" height="110" rx="4"/><rect x="800" y="180" width="90" height="110" rx="4"/></g>
+    <g fill="#fff" opacity=".35"><path d="M176 186 L220 186 L176 240Z"/><path d="M806 186 L850 186 L806 240Z"/></g>
+    <rect x="930" y="170" width="110" height="216" rx="4" fill="#1c4fa3"/>
+    <rect x="944" y="186" width="82" height="70" rx="3" fill="#cfe0f6"/>
+    <circle cx="1022" cy="290" r="5" fill="#ff6b1a"/>
+    <rect x="0" y="386" width="1200" height="44" fill="#c9c6c0"/>
+    <rect x="0" y="386" width="1200" height="4" fill="#fff" opacity=".25"/>
+    <g stroke="#ffffff" stroke-width="5" stroke-dasharray="30 26" opacity=".7"><line x1="0" y1="414" x2="1200" y2="414"/></g>
+    <ellipse cx="1010" cy="392" rx="170" ry="8" fill="#000" opacity=".25"/>
+    <path d="M846 372 L846 250 Q846 228 868 226 L1080 226 Q1100 228 1106 248 L1150 312 Q1160 322 1160 338 L1160 372 Z" fill="url(#van)"/>
+    <path d="M1094 248 L1112 248 L1146 312 L1094 312 Z" fill="#cfe2f3"/>
+    <rect x="874" y="250" width="200" height="54" rx="6" fill="#2d3540"/>
+    <rect x="846" y="330" width="314" height="10" fill="#1c4fa3"/>
+    <rect x="1140" y="324" width="18" height="10" rx="3" fill="#fff4c2"/>
+    <use href="#wh" x="900" y="374"/><use href="#wh" x="1096" y="374"/>
+  </svg>
+</div></header>
+
+<div class="strip"><div class="wrap">
+  <div><b>Alle Marken</b><span>Inspektion nach Herstellervorgaben</span></div>
+  <div><b>Wohnmobile &amp; Transporter</b><span>Service und Reparatur</span></div>
+  <div><b>Meisterbetrieb</b><span>Ostring 108, Fraulautern</span></div>
+  <div><b>Barrierefrei</b><span>Eingang und Parkplatz, Kartenzahlung</span></div>
+</div></div>
+
+<section class="band" id="leistungen"><div class="wrap">
+  <h2>Was wir für Ihr Fahrzeug tun</h2>
+  <p>Vom Ölwechsel bis zur Getriebereparatur: Bei uns bekommen Sie alles aus einer Hand, für Fahrzeuge aller Marken und ohne Werkstattbindung.</p>
+  <div class="grid" id="svc"></div>
+</div></section>
+
+<section class="band camper" id="wohnmobile"><div class="wrap two">
+  <div>
+    <h2>Wohnmobile und Transporter</h2>
+    <p>Große Fahrzeuge brauchen eine Werkstatt, die Platz und Erfahrung mitbringt. Wir kümmern uns um Kastenwagen, Teilintegrierte und Transporter, damit Sie sicher in die Saison und zuverlässig zur Arbeit kommen.</p>
+    <ul class="checks">
+      <li>Inspektion und Durchsicht vor der Reise</li>
+      <li>Bremsen, Fahrwerk und Reifen für hohe Lasten</li>
+      <li>Klimaanlage im Fahrerhaus warten und befüllen</li>
+      <li>Reparaturen am Basisfahrzeug aller gängigen Hersteller</li>
+    </ul>
+  </div>
+  <svg class="vanfig" viewBox="0 0 560 300" role="img" aria-label="Gezeichnetes Wohnmobil">
+    <ellipse cx="280" cy="262" rx="230" ry="12" fill="#000" opacity=".15"/>
+    <path d="M60 250 L60 96 Q60 70 88 68 L400 68 Q424 70 432 94 L470 172 Q488 184 488 208 L488 250 Z" fill="#fff" stroke="#0f2a57" stroke-width="4"/>
+    <path d="M92 68 Q92 34 126 32 L330 32 Q364 32 370 68 Z" fill="#eef1f5" stroke="#0f2a57" stroke-width="4"/>
+    <rect x="60" y="190" width="428" height="14" fill="#1c4fa3"/>
+    <rect x="60" y="204" width="428" height="6" fill="#ff6b1a"/>
+    <rect x="96" y="94" width="110" height="64" rx="8" fill="#2d3540"/><rect x="226" y="94" width="80" height="64" rx="8" fill="#2d3540"/>
+    <path d="M370 94 L412 94 L448 168 L370 168 Z" fill="#cfe2f3"/>
+    <rect x="326" y="90" width="30" height="100" rx="4" fill="none" stroke="#b9c0c9" stroke-width="3"/>
+    <rect x="466" y="180" width="20" height="12" rx="3" fill="#fff4c2"/>
+    <g><circle cx="140" cy="252" r="30" fill="#111"/><circle cx="140" cy="252" r="16" fill="#a3aab3"/><circle cx="404" cy="252" r="30" fill="#111"/><circle cx="404" cy="252" r="16" fill="#a3aab3"/></g>
+  </svg>
+</div></section>
+
+<section class="band" id="preise"><div class="wrap two">
+  <div>
+    <h2>Faire Preise, vorher besprochen</h2>
+    <p>Kunden schätzen bei uns vor allem eines: ehrliche Arbeit zu fairen Preisen. Bevor wir loslegen, wissen Sie, was auf Sie zukommt. Zusätzliche Arbeiten machen wir nur nach Rücksprache.</p>
+    <p class="note">Alle Preise auf dieser Seite sind Beispiele für den Entwurf und werden mit dem Betrieb abgestimmt.</p>
+  </div>
+  <div class="book">
+    <header><b>Serviceheft</b><span>Beispielpreise inkl. MwSt.</span></header>
+    <table><tbody id="price"></tbody></table>
+    <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="44"/></g><text x="60" y="56" text-anchor="middle" fill="currentColor" font-family="Saira Condensed,sans-serif" font-weight="800" font-size="17">MEISTER-</text><text x="60" y="74" text-anchor="middle" fill="currentColor" font-family="Saira Condensed,sans-serif" font-weight="800" font-size="17">BETRIEB</text></svg>
+  </div>
+</div></section>
+
+<section class="band camper"><div class="wrap praise">
+  <div class="score">
+    <b>4,8</b> <span class="stars" aria-label="4,8 von 5 Sternen">★★★★★</span>
+    <p>Durchschnitt aus über 130 Google-Bewertungen, auf Facebook 5,0 von 5.</p>
+  </div>
+  <div>
+    <h2>Was Kunden an uns schätzen</h2>
+    <div class="pts">
+      <div class="pt"><h3>Ehrliche Arbeit</h3><p>Es wird nur repariert, was wirklich nötig ist, und das klar erklärt.</p></div>
+      <div class="pt"><h3>Faire Preise</h3><p>Ein Preis-Leistungs-Verhältnis, das viele Kunden ausdrücklich loben.</p></div>
+      <div class="pt"><h3>Saubere Reparaturen</h3><p>Professionell ausgeführt, damit das Auto lange zuverlässig läuft.</p></div>
+      <div class="pt"><h3>Freundlicher Service</h3><p>Persönlich und unkompliziert, wie man es sich von der Werkstatt um die Ecke wünscht.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Einblick in die Werkstatt</h2>
+  <p>Hier kommen Ihre eigenen Fotos hin: Werkstatt, Team und Fahrzeuge.</p>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="band tbook" id="termin"><div class="wrap two">
+  <div>
+    <h2>Termin anfragen</h2>
+    <p>Sagen Sie uns kurz, worum es geht. Wir melden uns mit einem Terminvorschlag. Schneller geht es telefonisch unter 06831 5080880.</p>
+  </div>
+  <div>
+    <form id="f">
+      <label>Name<input id="n" required autocomplete="name"></label>
+      <label>Telefon<input id="t" required type="tel" autocomplete="tel"></label>
+      <label>Fahrzeug<input id="v" placeholder="z. B. VW Golf 7 oder Fiat Ducato"></label>
+      <label>Anliegen<select id="a"><option>Inspektion</option><option>Bremsen</option><option>Reifenwechsel</option><option>Zahnriemen</option><option>Klimaservice</option><option>Wohnmobil / Transporter</option><option>Sonstige Reparatur</option></select></label>
+      <label class="full">Nachricht<textarea id="m" placeholder="Was ist Ihnen aufgefallen?"></textarea></label>
+      <div class="full btns"><button class="btn p" type="submit">Anfrage senden</button></div>
+      <p class="full" id="ok" role="status"></p>
+    </form>
+  </div>
+</div></section>
+
+<footer class="band contact" id="kontakt"><div class="wrap">
+  <div class="two">
+    <div>
+      <h2>Öffnungszeiten und Kontakt</h2>
+      <table class="hours"><tbody id="hrs"></tbody></table>
+      <dl>
+        <dt>Adresse</dt><dd>Ostring 108, 66740 Saarlouis-Fraulautern</dd>
+        <dt>Telefon</dt><dd>06831 5080880</dd>
+        <dt>E-Mail</dt><dd>timo-fontaine@web.de</dd>
+      </dl>
+      <div class="btns"><a class="btn p" href="tel:+4968315080880">Anrufen</a><a class="btn g" href="https://www.google.com/maps/search/?api=1&amp;query=Ostring+108+66740+Saarlouis">Route planen</a></div>
+    </div>
+    <div class="map">
+      <svg viewBox="0 0 520 320" role="img" aria-label="Vereinfachte Lageskizze am Ostring in Fraulautern">
+        <rect width="520" height="320" fill="#e2e9f2"/>
+        <path d="M-10 250 Q160 210 260 150 T530 40" fill="none" stroke="#b9d3f3" stroke-width="34"/>
+        <g fill="none" stroke="#ffffff" stroke-linecap="round"><path d="M40 -10 Q110 140 200 330" stroke-width="16"/><path d="M-10 120 L530 170" stroke-width="10" opacity=".7"/><path d="M330 -10 L380 330" stroke-width="8" opacity=".6"/></g>
+        <text x="96" y="70" fill="#1c4fa3" font-size="15" font-weight="700" font-family="Archivo,sans-serif" transform="rotate(62 96 70)">Ostring</text>
+        <text x="380" y="80" fill="#5d86c4" font-size="14" font-family="Archivo,sans-serif" transform="rotate(-24 380 80)">Saar</text>
+        <g transform="translate(150 170)"><path d="M0 0 C-22 -22 -22 -50 0 -54 C22 -50 22 -22 0 0Z" fill="#ff6b1a"/><circle cy="-34" r="8" fill="#fff"/></g>
+        <rect x="176" y="118" width="142" height="30" rx="6" fill="#1c4fa3"/><text x="247" y="138" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="Archivo,sans-serif">Kfz Fontaine</text>
+      </svg>
+      <p>Ostring 108 in Saarlouis-Fraulautern. Barrierefreier Eingang und Parkplatz vor Ort.</p>
+    </div>
+  </div>
+  <p class="demo">Entwurf von Keny's Webdesign. Beispielpreise, Fotoflächen und das Terminformular sind Platzhalter und werden vor dem Start mit dem Betrieb abgestimmt.</p>
+</div></footer>
+
+<script>
+{
+const ico={
+ insp:'<path d="M4 20h16M6 20V9l6-5 6 5v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 14l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ brake:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 7a9 9 0 0 1 5-3.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+ tire:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5" stroke="currentColor" stroke-width="2"/>',
+ belt:'<circle cx="7" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 9.5L14.5 18M9.5 6L19.5 14" fill="none" stroke="currentColor" stroke-width="2"/>',
+ eng:'<path d="M4 10h3l2-3h6v3h3v6h-3v2H8l-2-3H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ gear:'<circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ sus:'<path d="M12 3v3M12 18v3M8 6h8M8 18h8M9 8l6 2-6 2 6 2-6 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+ ac:'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9M9 4l3 2 3-2M9 20l3-2 3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
+const svc=[
+ ['insp','Inspektion','Nach Herstellervorgaben, mit Eintrag ins Serviceheft. Ihre Garantie bleibt erhalten.'],
+ ['brake','Bremsen','Beläge, Scheiben und Bremsflüssigkeit prüfen und erneuern.'],
+ ['tire','Reifen','Montage, Wuchten und Wechsel von Sommer- auf Winterreifen.'],
+ ['belt','Zahnriemen','Rechtzeitig getauscht, bevor ein teurer Motorschaden entsteht.'],
+ ['eng','Motor','Fehlerdiagnose, Reparatur und Wartung für Benziner und Diesel.'],
+ ['gear','Getriebe','Kupplung, Getriebe und Antrieb, sorgfältig instand gesetzt.'],
+ ['sus','Fahrwerk','Stoßdämpfer, Federn und Achsteile für sicheres Fahren.'],
+ ['ac','Klimaanlage','Wartung, Desinfektion und Befüllung für einen kühlen Kopf.']];
+document.getElementById('svc').innerHTML=svc.map(s=>`<div class="svc"><svg viewBox="0 0 24 24" aria-hidden="true">${ico[s[0]]}</svg><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+const price=[
+ ['Inspektion Kleinwagen','nach Herstellervorgabe, zzgl. Material','ab 149 €'],
+ ['Bremsbeläge vorne','Arbeitslohn, Beläge nach Fahrzeug','ab 89 €'],
+ ['Reifenwechsel','4 Räder umstecken inkl. Luftdruck','ab 25 €'],
+ ['Klimaservice','Prüfen, Absaugen und Befüllen','ab 79 €'],
+ ['Wohnmobil-Durchsicht','Basisfahrzeug vor der Reise','ab 129 €']];
+document.getElementById('price').innerHTML=price.map(p=>`<tr><td>${p[0]}<small>${p[1]}</small></td><td>${p[2]}</td></tr>`).join('');
+const pic='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 6l1.5-2h5L16 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const gal=[['big','Ihre Werkstatt','Foto der Halle oder Außenansicht'],['','Das Team','Timo Fontaine und Mitarbeiter'],['','Auf der Bühne','Fahrzeug in Arbeit'],['','Wohnmobil-Service','Ein Kundenfahrzeug'],['','Vor dem Tor','Ostring 108']];
+document.getElementById('gal').innerHTML=gal.map(g=>`<div class="ph ${g[0]}">${pic}<b>${g[1]}</b><span>Platzhalter: ${g[2]}</span></div>`).join('');
+const days=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+const hrs={1:[[9,12],[13,17]],2:[[9,12],[13,17]],3:[[9,12],[13,17]],4:[[9,12],[13,17]],5:[[9,12],[13,16]]};
+const fmt=h=>String(h).padStart(2,'0')+':00';
+const now=new Date(),d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+document.getElementById('hrs').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'today':''}"><td>${days[i]}${i===d?' (heute)':''}</td><td>${hrs[i]?hrs[i].map(r=>fmt(r[0])+' – '+fmt(r[1])).join(', '):'geschlossen'}</td></tr>`).join('');
+const o=document.getElementById('open'),t=hrs[d]||[];
+const isOpen=t.some(r=>h>=r[0]&&h<r[1]);
+let msg;
+if(isOpen){const r=t.find(r=>h>=r[0]&&h<r[1]);msg='Jetzt geöffnet bis '+fmt(r[1])+' Uhr'}
+else{const nx=t.find(r=>h<r[0]);if(nx)msg='Geschlossen, öffnet heute um '+fmt(nx[0])+' Uhr';else{let k=1;while(!hrs[(d+k)%7])k++;msg='Geschlossen, öffnet '+(k===1?'morgen':days[(d+k)%7])+' um 09:00 Uhr'}}
+o.classList.toggle('on',isOpen);o.querySelector('span').textContent=msg;
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('ok');ok.textContent='Danke, '+(document.getElementById('n').value||'')+'! Das ist ein Entwurf: In der fertigen Website geht Ihre Anfrage direkt an die Werkstatt.';ok.style.display='block'});
+}
+</script>
+</body>
+</html>
